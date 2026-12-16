@@ -3,16 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyKidsBD — Baby &amp; Kids Fashion Bangladesh</title>
+  <title>Amar Bikroy — Baby &amp; Kids Fashion Bangladesh</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="bg-[#FFFBF7] text-slate-800 overflow-x-hidden">
-
-  <!-- Top Offer Bar -->
-  <div class="bg-slate-900 text-white text-xs sm:text-sm py-2 px-3 text-center">
-    🎉 ১ মাস থেকে ৬ বছর যেকোনো ৫ সেট ৬৫০ টাকা! | সারা দেশে ক্যাশ অন ডেলিভারি
-  </div>
 
   <!-- Responsive Header -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
@@ -21,8 +16,11 @@
         <button id="menuBtn" class="lg:hidden p-2 rounded-lg hover:bg-stone-100" aria-label="Menu">
           <i data-lucide="menu" class="w-6 h-6"></i>
         </button>
-        <a href="index.html" class="font-extrabold text-xl text-slate-900">
-          MyKids<span class="text-rose-600">BD</span>
+        <a href="index.html" class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-amber-500 text-white flex items-center justify-center font-extrabold text-base">A</span>
+          <span class="font-extrabold text-xl text-slate-900">
+            Amar <span class="text-rose-600">Bikroy</span>
+          </span>
         </a>
       </div>
 
@@ -32,6 +30,7 @@
         <a href="#catalog" class="hover:text-rose-600">Catalog</a>
         <a href="#catalog" onclick="filterCat('winter')" class="hover:text-rose-600">Winter</a>
         <a href="#catalog" onclick="filterCat('combo')" class="hover:text-rose-600">Combo Deals</a>
+        <a href="track-order.html" class="hover:text-rose-600">Track Order</a>
         <a href="checkout.html" class="hover:text-rose-600">Checkout</a>
       </nav>
 
@@ -52,6 +51,7 @@
     <div id="mobileMenu" class="hidden lg:hidden border-t border-stone-200 bg-white px-4 py-3 space-y-2 text-sm font-semibold">
       <a href="index.html" class="block py-1.5">Home</a>
       <a href="#catalog" onclick="toggleMenu()" class="block py-1.5">All Catalog</a>
+      <a href="track-order.html" class="block py-1.5">Track Order</a>
       <a href="auth.html" class="block py-1.5">Sign In / Sign Up</a>
       <a href="checkout.html" class="block py-1.5">Cart &amp; Checkout</a>
     </div>
@@ -89,7 +89,7 @@
   </main>
 
   <footer class="bg-slate-900 text-slate-400 text-xs sm:text-sm py-6 text-center">
-    © 2026 MyKidsBD — Cash on Delivery All Over Bangladesh
+    © 2026 Amar Bikroy — Cash on Delivery All Over Bangladesh
   </footer>
 
   <script>
@@ -131,9 +131,11 @@
       const list = currentCat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentCat);
       document.getElementById('productGrid').innerHTML = list.map(p => `
         <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between">
-          <img src="${p.img}" alt="${p.name}" class="w-full aspect-square object-cover" />
+          <a href="product.html?id=${p.id}">
+            <img src="${p.img}" alt="${p.name}" class="w-full aspect-square object-cover" />
+          </a>
           <div class="p-3 sm:p-4">
-            <h3 class="text-xs sm:text-sm font-bold line-clamp-2 mb-2">${p.name}</h3>
+            <a href="product.html?id=${p.id}" class="text-xs sm:text-sm font-bold line-clamp-2 mb-2 block hover:text-rose-600">${p.name}</a>
             <div class="flex items-center gap-2 mb-3">
               <span class="text-sm sm:text-base font-extrabold text-rose-600">৳${p.price}</span>
               <span class="text-xs text-slate-400 line-through">৳${p.reg}</span>
