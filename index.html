@@ -205,24 +205,6 @@
 
 <!-- Catalog & Filters Section -->
     <section id="catalog" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Our Collections</h2>
-          <p class="text-sm text-slate-600 mt-1">নতুন কালেকশন, উইন্টার সেট এবং সাশ্রয়ী কম্বো প্যাক বেছে নিন</p>
-        </div>
-
-        <!-- Sort & Result Count -->
-        <div class="flex items-center justify-between sm:justify-end gap-3">
-          <span id="product-count" class="text-xs sm:text-sm font-medium text-slate-500">8 products</span>
-          <select id="sort-select" aria-label="Sort products"
-            class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
-            <option value="featured">Sort: Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="discount">Biggest Discount</option>
-          </select>
-        </div>
-      </div>
 
       <!-- Responsive Category Pills -->
       <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
@@ -1035,7 +1017,6 @@ function renderProducts() {
   const list = getFilteredProducts();
   const grid = document.getElementById('product-grid');
   const empty = document.getElementById('empty-state');
-  document.getElementById('product-count').textContent = `${list.length} product${list.length === 1 ? '' : 's'}`;
 
   if (!list.length) {
     grid.innerHTML = '';
@@ -1100,7 +1081,6 @@ function resetFilters() {
   state.searchQuery = '';
   state.sortBy = 'featured';
   document.getElementById('search-input').value = '';
-  document.getElementById('sort-select').value = 'featured';
   renderProducts();
 }
 
@@ -2226,11 +2206,6 @@ document.addEventListener('DOMContentLoaded', () => {
     searchInput.value = '';
     state.searchQuery = '';
     searchClear.classList.add('hidden');
-    renderProducts();
-  });
-
-  document.getElementById('sort-select').addEventListener('change', (e) => {
-    state.sortBy = e.target.value;
     renderProducts();
   });
 
