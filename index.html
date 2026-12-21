@@ -169,31 +169,54 @@
 
   <!-- Main Content -->
   <main class="flex-1">
-    <!-- Hero Section -->
+    <!-- Hero Section / Dynamic Banner Slider -->
     <section id="home" class="relative overflow-hidden bg-stone-900">
-      <div class="max-w-7xl mx-auto">
-        <div class="relative min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex items-center">
-          <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-rose-950"></div>
+      <div id="hero-banner-wrapper" class="relative w-full">
+        <!-- Uploaded Banner Slider (shown when banners exist) -->
+        <div id="hero-slider" class="hidden relative w-full overflow-hidden group"
+          onmouseenter="pauseBannerAutoplay()"
+          onmouseleave="startBannerAutoplay()">
+          <div id="hero-slider-track" class="flex transition-transform duration-500 ease-out"></div>
 
-          <div class="relative z-10 px-4 sm:px-8 lg:px-12 py-12 max-w-2xl text-white">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/90 text-white text-xs font-bold tracking-wide uppercase mb-4 shadow">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> New Arrivals • 2026 Collection
-            </span>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] mb-4">
-              Soft, Cozy &amp; Cute Outfits for Every Little Star
-            </h1>
-            <p class="text-sm sm:text-base text-stone-200 mb-6 leading-relaxed">
-              ৩ মাস থেকে ৮ বছর পর্যন্ত প্রিমিয়াম উইন্টার কালেকশন এবং ১ মাস থেকে ৬ বছরের কম্বো সেট—এখন সাশ্রয়ী দামে ঘরে বসেই অর্ডার করুন।
-            </p>
-            <div class="flex flex-wrap items-center gap-3">
-              <a href="#catalog" onclick="setCategory('all')"
-                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-600/30 active:scale-95 transition">
-                Shop Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </a>
-              <a href="#catalog" onclick="setCategory('combo')"
-                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur text-white font-semibold text-sm sm:text-base border border-white/25 transition">
-                ৫ সেট ৬৫০৳ অফার
-              </a>
+          <!-- Prev / Next Arrows (shown when 2+ banners) -->
+          <button id="banner-prev-btn" type="button" onclick="stepBannerSlide(-1)" aria-label="Previous banner"
+            class="hidden absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg flex items-center justify-center transition active:scale-95">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="banner-next-btn" type="button" onclick="stepBannerSlide(1)" aria-label="Next banner"
+            class="hidden absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg flex items-center justify-center transition active:scale-95">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Dots (shown when 2+ banners) -->
+          <div id="banner-dots" class="hidden absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
+        </div>
+
+        <!-- Default Fallback Hero (shown when no banner uploaded yet) -->
+        <div id="hero-default-fallback" class="max-w-7xl mx-auto">
+          <div class="relative min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex items-center">
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-rose-950"></div>
+
+            <div class="relative z-10 px-4 sm:px-8 lg:px-12 py-12 max-w-2xl text-white">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/90 text-white text-xs font-bold tracking-wide uppercase mb-4 shadow">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> New Arrivals • 2026 Collection
+              </span>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] mb-4">
+                Soft, Cozy &amp; Cute Outfits for Every Little Star
+              </h1>
+              <p class="text-sm sm:text-base text-stone-200 mb-6 leading-relaxed">
+                ৩ মাস থেকে ৮ বছর পর্যন্ত প্রিমিয়াম উইন্টার কালেকশন এবং ১ মাস থেকে ৬ বছরের কম্বো সেট—এখন সাশ্রয়ী দামে ঘরে বসেই অর্ডার করুন।
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="#catalog" onclick="setCategory('all')"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-600/30 active:scale-95 transition">
+                  Shop Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#catalog" onclick="setCategory('combo')"
+                  class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur text-white font-semibold text-sm sm:text-base border border-white/25 transition">
+                  ৫ সেট ৬৫০৳ অফার
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -301,6 +324,9 @@
         </button>
         <button data-admin-tab="products" onclick="switchAdminTab('products')" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
           <i data-lucide="package" class="w-4 h-4"></i> Products
+        </button>
+        <button data-admin-tab="banners" onclick="switchAdminTab('banners')" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="image" class="w-4 h-4"></i> Banners
         </button>
         <button data-admin-tab="categories" onclick="switchAdminTab('categories')" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
           <i data-lucide="tags" class="w-4 h-4"></i> Sections
@@ -718,6 +744,8 @@ let state = {
   cart: [],
   wishlist: [],
   categories: DEFAULT_CATEGORIES.map(c => Object.assign({}, c)),
+  banners: [],
+  bannerIndex: 0,
   user: null,
   orders: [],
   messages: [],
@@ -745,6 +773,8 @@ let fbUnsubProducts = null;
 let fbUnsubMessages = null;
 let fbUnsubSubs = null;
 let fbUnsubCategories = null;
+let fbUnsubBanners = null;
+let bannerAutoplayTimer = null;
 
 // ==================== UTILITIES ====================
 function escapeHtml(str) {
@@ -771,6 +801,7 @@ function loadSavedState() {
       if (parsed.deliveryZone) state.deliveryZone = parsed.deliveryZone;
       if (Array.isArray(parsed.products) && parsed.products.length > 0) PRODUCTS = parsed.products;
       if (Array.isArray(parsed.categories) && parsed.categories.length > 0) state.categories = parsed.categories;
+      if (Array.isArray(parsed.banners)) state.banners = parsed.banners;
       if (parsed.adminPin) state.adminPin = parsed.adminPin;
       if (parsed.merchantNumber) state.merchantNumber = parsed.merchantNumber;
       if (parsed.fbConfig && parsed.fbConfig.apiKey) state.fbConfig = parsed.fbConfig;
@@ -790,6 +821,7 @@ function persistState() {
       deliveryZone: state.deliveryZone,
       products: PRODUCTS,
       categories: state.categories,
+      banners: state.banners,
       adminPin: state.adminPin,
       merchantNumber: state.merchantNumber,
       fbConfig: state.fbConfig
@@ -839,6 +871,7 @@ function cleanupFirebaseListeners() {
   if (fbUnsubMessages) { fbUnsubMessages(); fbUnsubMessages = null; }
   if (fbUnsubSubs) { fbUnsubSubs(); fbUnsubSubs = null; }
   if (fbUnsubCategories) { fbUnsubCategories(); fbUnsubCategories = null; }
+  if (fbUnsubBanners) { fbUnsubBanners(); fbUnsubBanners = null; }
 }
 
 function initFirebase() {
@@ -929,6 +962,19 @@ function initFirebase() {
           persistState();
           renderCategoryPills();
           if (state.adminUnlocked && state.adminTab === 'categories') renderAdminContent();
+        }
+      }
+    }, () => {});
+
+    // Real-time Banners listener
+    fbUnsubBanners = fbDb.collection('settings').doc('banners').onSnapshot((doc) => {
+      if (doc.exists) {
+        const d = doc.data();
+        if (d && Array.isArray(d.items)) {
+          state.banners = d.items;
+          persistState();
+          renderHeroBanners();
+          if (state.adminUnlocked && state.adminTab === 'banners') renderAdminContent();
         }
       }
     }, () => {});
@@ -1141,6 +1187,247 @@ async function resetCategoriesToDefault() {
   renderCategoryPills();
   renderAdminContent();
   showToast('Default sections restored');
+}
+
+
+// ==================== HERO BANNER SLIDER & ADMIN UPLOAD ====================
+function getActiveBanners() {
+  return (Array.isArray(state.banners) ? state.banners : []).filter(b => b && b.image && b.active !== false);
+}
+
+function renderHeroBanners() {
+  const slider = document.getElementById('hero-slider');
+  const fallback = document.getElementById('hero-default-fallback');
+  const track = document.getElementById('hero-slider-track');
+  const prevBtn = document.getElementById('banner-prev-btn');
+  const nextBtn = document.getElementById('banner-next-btn');
+  const dotsEl = document.getElementById('banner-dots');
+  if (!slider || !fallback || !track) return;
+
+  const active = getActiveBanners();
+  if (!active.length) {
+    pauseBannerAutoplay();
+    slider.classList.add('hidden');
+    fallback.classList.remove('hidden');
+    return;
+  }
+
+  fallback.classList.add('hidden');
+  slider.classList.remove('hidden');
+
+  if (state.bannerIndex >= active.length) state.bannerIndex = 0;
+  if (state.bannerIndex < 0) state.bannerIndex = active.length - 1;
+
+  track.innerHTML = active.map(b => {
+    const safeTitle = escapeHtml(b.title || 'Amar Bikroy Banner');
+    const safeLink = (b.link || '').trim();
+    const imgHtml = `<img src="${b.image}" alt="${safeTitle}" class="w-full h-auto max-h-[560px] object-cover object-center block" />`;
+    if (safeLink) {
+      return `<a href="${escapeHtml(safeLink)}" class="w-full shrink-0 block">${imgHtml}</a>`;
+    }
+    return `<div class="w-full shrink-0">${imgHtml}</div>`;
+  }).join('');
+
+  track.style.transform = `translateX(-${state.bannerIndex * 100}%)`;
+
+  if (active.length > 1) {
+    prevBtn.classList.remove('hidden');
+    nextBtn.classList.remove('hidden');
+    dotsEl.classList.remove('hidden');
+    dotsEl.innerHTML = active.map((_, i) => `
+      <button type="button" onclick="goToBannerSlide(${i})" aria-label="Go to banner ${i + 1}"
+        class="h-2.5 rounded-full transition-all ${i === state.bannerIndex ? 'w-7 bg-white shadow' : 'w-2.5 bg-white/55 hover:bg-white/85'}"></button>
+    `).join('');
+    startBannerAutoplay();
+  } else {
+    pauseBannerAutoplay();
+    prevBtn.classList.add('hidden');
+    nextBtn.classList.add('hidden');
+    dotsEl.classList.add('hidden');
+  }
+  if (window.lucide) lucide.createIcons();
+}
+
+function goToBannerSlide(index) {
+  const active = getActiveBanners();
+  if (!active.length) return;
+  state.bannerIndex = (index + active.length) % active.length;
+  const track = document.getElementById('hero-slider-track');
+  if (track) track.style.transform = `translateX(-${state.bannerIndex * 100}%)`;
+  const dotsEl = document.getElementById('banner-dots');
+  if (dotsEl && active.length > 1) {
+    dotsEl.innerHTML = active.map((_, i) => `
+      <button type="button" onclick="goToBannerSlide(${i})" aria-label="Go to banner ${i + 1}"
+        class="h-2.5 rounded-full transition-all ${i === state.bannerIndex ? 'w-7 bg-white shadow' : 'w-2.5 bg-white/55 hover:bg-white/85'}"></button>
+    `).join('');
+  }
+}
+
+function stepBannerSlide(delta) {
+  goToBannerSlide(state.bannerIndex + delta);
+}
+
+function startBannerAutoplay() {
+  pauseBannerAutoplay();
+  const active = getActiveBanners();
+  if (active.length <= 1) return;
+  bannerAutoplayTimer = setInterval(() => {
+    stepBannerSlide(1);
+  }, 4500);
+}
+
+function pauseBannerAutoplay() {
+  if (bannerAutoplayTimer) {
+    clearInterval(bannerAutoplayTimer);
+    bannerAutoplayTimer = null;
+  }
+}
+
+async function syncBannersToFirebase() {
+  if (!fbDb || state.fbStatus === 'local') return;
+  try {
+    await fbDb.collection('settings').doc('banners').set({
+      items: state.banners,
+      updatedAt: Date.now()
+    });
+  } catch (e) {
+    showToast('Saved locally (Firestore size or rules limit)');
+  }
+}
+
+function processBannerImageFile(file) {
+  if (!file || !file.type.startsWith('image/')) {
+    showToast('Please select a valid image file (JPG, PNG, WebP)');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxW = 1400;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      const approxKb = Math.round((dataUrl.length * 0.75) / 1024);
+
+      const urlInput = document.getElementById('bn-image-url');
+      const previewWrap = document.getElementById('bn-preview-wrap');
+      const previewImg = document.getElementById('bn-preview-img');
+      const meta = document.getElementById('bn-preview-meta');
+
+      if (urlInput) urlInput.value = dataUrl;
+      if (previewImg) previewImg.src = dataUrl;
+      if (meta) meta.textContent = `${file.name} • ${canvas.width}×${canvas.height}px (${approxKb} KB)`;
+      if (previewWrap) previewWrap.classList.remove('hidden');
+      showToast('Banner image ready! Click Save Banner.');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleBannerFileChange(event) {
+  const file = event.target.files && event.target.files[0];
+  if (file) processBannerImageFile(file);
+}
+
+function handleBannerFileDrop(event) {
+  event.preventDefault();
+  const dz = document.getElementById('bn-dropzone');
+  if (dz) dz.classList.remove('border-brand-500', 'bg-brand-50');
+  const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+  if (file) processBannerImageFile(file);
+}
+
+function syncBannerUrlPreview(val) {
+  const url = (val || '').trim();
+  const wrap = document.getElementById('bn-preview-wrap');
+  const img = document.getElementById('bn-preview-img');
+  const meta = document.getElementById('bn-preview-meta');
+  if (!wrap || !img) return;
+  if (url) {
+    img.src = url;
+    if (meta) meta.textContent = url.startsWith('data:') ? 'Uploaded banner image' : 'External banner image URL';
+    wrap.classList.remove('hidden');
+  } else {
+    wrap.classList.add('hidden');
+  }
+}
+
+function clearBannerUploadForm() {
+  const urlInput = document.getElementById('bn-image-url');
+  const fileInput = document.getElementById('bn-image-file');
+  const wrap = document.getElementById('bn-preview-wrap');
+  const img = document.getElementById('bn-preview-img');
+  if (urlInput) urlInput.value = '';
+  if (fileInput) fileInput.value = '';
+  if (img) img.src = '';
+  if (wrap) wrap.classList.add('hidden');
+}
+
+async function addBannerFromAdmin(e) {
+  e.preventDefault();
+  const title = (document.getElementById('bn-title').value || '').trim() || 'Store Banner';
+  const link = (document.getElementById('bn-link').value || '').trim();
+  const image = (document.getElementById('bn-image-url').value || '').trim();
+
+  if (!image) {
+    showToast('Please upload a banner image or paste an image URL');
+    return;
+  }
+
+  state.banners.push({
+    id: 'bn-' + Date.now().toString(36),
+    title,
+    link,
+    image,
+    active: true,
+    createdAt: Date.now()
+  });
+  state.bannerIndex = 0;
+  persistState();
+  await syncBannersToFirebase();
+  renderHeroBanners();
+  renderAdminContent();
+  showToast(`Banner "${title}" added!`);
+}
+
+async function toggleBannerActive(bannerId) {
+  const b = state.banners.find(x => x.id === bannerId);
+  if (!b) return;
+  b.active = b.active === false ? true : false;
+  persistState();
+  await syncBannersToFirebase();
+  renderHeroBanners();
+  renderAdminContent();
+  showToast(b.active ? 'Banner visible on storefront' : 'Banner hidden');
+}
+
+async function moveBannerOrder(bannerId, dir) {
+  const idx = state.banners.findIndex(x => x.id === bannerId);
+  const target = idx + dir;
+  if (idx < 0 || target < 0 || target >= state.banners.length) return;
+  const tmp = state.banners[idx];
+  state.banners[idx] = state.banners[target];
+  state.banners[target] = tmp;
+  persistState();
+  await syncBannersToFirebase();
+  renderHeroBanners();
+  renderAdminContent();
+}
+
+async function deleteBannerFromAdmin(bannerId) {
+  state.banners = state.banners.filter(x => x.id !== bannerId);
+  if (state.bannerIndex >= state.banners.length) state.bannerIndex = 0;
+  persistState();
+  await syncBannersToFirebase();
+  renderHeroBanners();
+  renderAdminContent();
+  showToast('Banner deleted');
 }
 
 function renderProducts() {
@@ -1793,6 +2080,7 @@ function exitAdminView() {
       history.replaceState(null, '', cleanPath);
     }
   } catch (e) {}
+  renderHeroBanners();
   renderProducts();
   window.scrollTo(0, 0);
 }
@@ -1987,6 +2275,104 @@ function renderAdminContent() {
               </div>
             </div>
           `).join('')}
+        </div>
+      </div>
+    `;
+  } else if (state.adminTab === 'banners') {
+    const activeCount = getActiveBanners().length;
+    container.innerHTML = `
+      <div class="space-y-5">
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Hero Banners (${state.banners.length})</h2>
+              <p class="text-xs text-slate-500 mt-0.5">এখান থেকে ব্যানার আপলোড করুন—একাধিক ব্যানার দিলে হোম পেজে অটো-স্লাইডার চালু হয়ে যাবে। (${activeCount} active)</p>
+            </div>
+            <button type="button" onclick="exitAdminView()" class="px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-bold text-slate-700 hover:bg-stone-100 transition">
+              Preview on Store →
+            </button>
+          </div>
+
+          <form onsubmit="addBannerFromAdmin(event)" class="p-4 rounded-2xl bg-brand-50/50 border border-brand-100 space-y-3.5 mb-6">
+            <label id="bn-dropzone" for="bn-image-file"
+              ondragover="event.preventDefault(); this.classList.add('border-brand-500','bg-brand-50');"
+              ondragleave="this.classList.remove('border-brand-500','bg-brand-50');"
+              ondrop="handleBannerFileDrop(event)"
+              class="flex flex-col items-center justify-center gap-1.5 p-6 rounded-2xl border-2 border-dashed border-brand-300 hover:border-brand-500 bg-white cursor-pointer transition text-center">
+              <i data-lucide="image-plus" class="w-8 h-8 text-brand-600"></i>
+              <span class="text-xs sm:text-sm font-bold text-slate-800">Click to upload banner from device</span>
+              <span class="text-[11px] text-slate-500">or drag &amp; drop JPG, PNG, WebP (Recommended: 1600×640px)</span>
+              <input id="bn-image-file" type="file" accept="image/*" class="hidden" onchange="handleBannerFileChange(event)" />
+            </label>
+
+            <div id="bn-preview-wrap" class="hidden p-3 rounded-xl bg-white border border-stone-200 space-y-2">
+              <img id="bn-preview-img" src="" alt="Banner Preview" class="w-full max-h-48 object-cover rounded-lg border border-stone-200" />
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span id="bn-preview-meta" class="font-semibold text-emerald-700 truncate">Ready to save</span>
+                <button type="button" onclick="clearBannerUploadForm()" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold shrink-0">Remove</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Banner Name (Admin Label)</label>
+                <input id="bn-title" type="text" placeholder="e.g. Winter Sale 2026"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Click Link (Optional)</label>
+                <input id="bn-link" type="text" placeholder="#catalog or https://..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Or paste Banner Image URL (GitHub / Web)</label>
+              <input id="bn-image-url" type="text" placeholder="https://..." oninput="syncBannerUrlPreview(this.value)"
+                class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow transition">
+              <i data-lucide="upload" class="w-4 h-4"></i> Save Banner to Store
+            </button>
+          </form>
+
+          ${state.banners.length ? `
+            <div class="space-y-3">
+              ${state.banners.map((b, idx) => `
+                <div class="p-3 sm:p-4 rounded-2xl border border-stone-200 bg-stone-50/70 flex flex-col sm:flex-row sm:items-center gap-3.5">
+                  <img src="${b.image}" alt="${escapeHtml(b.title || 'Banner')}" class="w-full sm:w-44 h-24 rounded-xl object-cover border border-stone-200 shrink-0 bg-white" />
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(b.title || 'Banner')}</h3>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${b.active !== false ? 'bg-emerald-100 text-emerald-700' : 'bg-stone-200 text-slate-600'}">
+                        ${b.active !== false ? 'Visible' : 'Hidden'}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1 truncate">${b.link ? 'Link: ' + escapeHtml(b.link) : 'No click link'}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="moveBannerOrder('${escapeHtml(b.id)}', -1)" ${idx === 0 ? 'disabled' : ''}
+                      class="w-8 h-8 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 disabled:opacity-30 flex items-center justify-center text-slate-600" title="Move Up">
+                      <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="moveBannerOrder('${escapeHtml(b.id)}', 1)" ${idx === state.banners.length - 1 ? 'disabled' : ''}
+                      class="w-8 h-8 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 disabled:opacity-30 flex items-center justify-center text-slate-600" title="Move Down">
+                      <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="toggleBannerActive('${escapeHtml(b.id)}')"
+                      class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold transition">
+                      ${b.active !== false ? 'Hide' : 'Show'}
+                    </button>
+                    <button type="button" onclick="deleteBannerFromAdmin('${escapeHtml(b.id)}')"
+                      class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : '<div class="p-8 rounded-2xl border border-dashed border-stone-300 text-center text-xs sm:text-sm text-slate-500">এখনো কোনো ব্যানার আপলোড করা হয়নি। উপরের বক্স থেকে আপনার তৈরি করা JPEG ব্যানার আপলোড করুন!</div>'}
         </div>
       </div>
     `;
@@ -2370,6 +2756,7 @@ function copyFirestoreRules() {
 document.addEventListener('DOMContentLoaded', () => {
   loadSavedState();
   updateBadges();
+  renderHeroBanners();
   renderProducts();
   renderCart();
   initFirebase();
